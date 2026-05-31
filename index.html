@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkBR</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#f0f2f5;min-height:100vh}
+header{background:#1a1a2e;padding:0 16px;display:flex;align-items:center;height:52px;position:sticky;top:0;z-index:99}
+.logo{font-size:20px;font-weight:900;color:#2ecc71}.logo span{color:#fff}
+.gtop{height:4px;background:#2ecc71}
+.rbar{background:#000;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rt{color:#e74c3c;font-weight:900;font-size:15px}
+.rs{color:#fff;font-size:13px;font-weight:700;margin-top:2px}
+.rbtn{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:2px solid #fff;border-radius:25px;padding:10px 18px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.aslot{background:#fff;min-height:60px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #eee}
+.atag{position:absolute;bottom:4px;right:6px;font-size:9px;color:#bbb;border:1px solid #eee;padding:1px 5px;border-radius:2px;background:#fff}
+.mcard{background:#fff;padding:28px 20px 24px;text-align:center}
+.art{font-size:14px;color:#888;margin-bottom:22px}
+.tw{position:relative;width:90px;height:90px;margin:0 auto 18px}
+.tw svg{transform:rotate(-90deg)}
+.tbg{fill:none;stroke:#eee;stroke-width:4}
+.tf{fill:none;stroke:#bbb;stroke-width:4;stroke-linecap:butt;stroke-dasharray:263;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.tc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:1}
+.tn{display:block;font-size:24px;font-weight:700;color:#555}
+.ts2{display:block;font-size:10px;color:#aaa;margin-top:2px}
+.btn-main{display:block;width:80%;margin:0 auto;background:#2ecc71;color:#fff;border:none;border-radius:50px;padding:14px 20px;font-weight:900;font-size:17px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-wait{background:#aaa;color:#fff;border:none;border-radius:5px;padding:8px 22px;font-weight:700;font-size:13px;cursor:not-allowed;display:inline-block}
+.btn-wait.ready{background:#2ecc71;cursor:pointer;animation:pg 1.5s infinite}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.4)}50%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
+.csec{background:#fff;padding:16px 20px 20px;border-top:1px solid #f0f0f0}
+.ci{font-size:13px;color:#555;margin-bottom:12px;text-align:center}
+.cfb{border-radius:4px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer;border:1px solid #ccc;background:#f9f9f9}
+.cfb.ok{background:#2ecc71;border-color:#2ecc71}
+.cfl{display:flex;align-items:center;gap:10px}
+.cfck{width:22px;height:22px;border:2px solid #aaa;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;background:#fff}
+.cfck.done{background:#2ecc71;border-color:#2ecc71;color:#fff}
+.cfb.ok .cfck{background:#fff;border-color:#fff;color:#2ecc71}
+.cft{font-size:14px;color:#333;font-weight:600}
+.cfb.ok .cft{color:#fff}
+.cfr{text-align:right}
+.cfl2{font-weight:900;font-size:12px;color:#f38020}
+.cfb.ok .cfl2{color:#fff}
+.cfs{font-size:9px;color:#aaa}
+.cfb.ok .cfs{color:rgba(255,255,255,.7)}
+.bhc{display:none;width:100%;background:#3498db;color:#fff;border:none;border-radius:5px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;text-decoration:none;text-align:center}
+.bhc.show{display:block}
+.bsc{background:#111;padding:50px 20px;text-align:center}
+.bof{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:6px;padding:14px 36px;font-weight:900;font-size:16px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;text-decoration:none;display:inline-block}
+.lpt{color:rgba(255,255,255,.4);font-size:12px;margin-top:12px}
+footer{background:#1a1a2e;text-align:center;padding:14px;font-size:12px;color:#666}
+.nf{background:#fff;margin:40px 14px;border-radius:12px;padding:40px 20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nf h2{font-size:22px;color:#e74c3c;margin-bottom:10px}
+.nf p{color:#999;font-size:14px;margin-bottom:20px}
+.btn-green{background:#2ecc71;color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer}
+</style>
+<style>
+.wrap{max-width:680px;margin:0 auto;padding:16px 14px 60px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card input{width:100%;border:1.5px solid #ddd;border-radius:8px;padding:11px 14px;font-size:14px;outline:none;margin-bottom:10px;font-family:sans-serif}
+.card input:focus{border-color:#2ecc71}
+.card input::placeholder{color:#bbb}
+.btn-enc{width:100%;background:#2ecc71;color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.result{background:#f0fdf4;border:1.5px solid #2ecc71;border-radius:8px;padding:14px;margin-top:12px;display:none}
+.result.show{display:block}
+.result-row{display:flex;gap:10px;align-items:center}
+.result-url{flex:1;color:#2ecc71;font-weight:800;font-size:14px;word-break:break-all}
+.btn-copy{background:#2ecc71;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer}
+.tcard{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.thead{background:#1a1a2e;color:#fff;padding:14px 16px;font-weight:800;font-size:15px}
+.trow{border-bottom:1px solid #f0f0f0;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.trow:last-child{border:none}
+.tinfo{flex:1;min-width:0}
+.tlink{color:#2ecc71;font-weight:800;font-size:13px;display:block}
+.torig{color:#aaa;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:200px}
+.vbadge{background:#eafaf1;color:#27ae60;border:1px solid #2ecc71;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;flex-shrink:0}
+.empty{padding:30px;text-align:center;color:#ccc;font-size:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:#333;color:#fff;padding:11px 22px;border-radius:25px;font-weight:700;font-size:14px;z-index:999;transition:transform .3s;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header><div class="logo">Link<span>BR</span></div></header>
+
+<div class="wrap">
+  <div class="card">
+    <input type="url" id="urlInput" placeholder="Cole seu link aqui: https://..." />
+    <input type="text" id="aliasInput" placeholder="Alias opcional (ex: meu-link)" />
+    <button class="btn-enc" onclick="encurtar()">Encurtar</button>
+    <div class="result" id="result">
+      <div style="font-size:11px;color:#27ae60;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">✅ Link encurtado!</div>
+      <div class="result-row">
+        <span class="result-url" id="resultUrl"></span>
+        <button class="btn-copy" onclick="copiar()">Copiar</button>
+      </div>
+    </div>
+  </div>
+  <div class="tcard">
+    <div class="thead">🔗 Meus Links</div>
+    <div id="lista"><div class="empty">Nenhum link ainda.</div></div>
+  </div>
+</div>
+
+<footer>© 2026 LinkBR</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DB_URL = 'https://link-br-dcf8a-default-rtdb.firebaseio.com';
+const SITE = window.location.origin;
+let todosLinks = {};
+
+function toast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Verifica se há ?r= na URL — redireciona para step1
+const params = new URLSearchParams(location.search);
+const rCode = params.get('r');
+if(rCode){
+  window.location.replace('/step1.html?r='+rCode);
+}
+
+async function carregarLinks(){
+  try{
+    const r=await fetch(DB_URL+'/links.json');
+    todosLinks=await r.json()||{};
+    renderLista();
+  }catch(e){}
+}
+
+async function encurtar(){
+  const url=document.getElementById('urlInput').value.trim();
+  const alias=document.getElementById('aliasInput').value.trim();
+  if(!url){toast('❌ Cole um link válido!');return}
+  if(!url.startsWith('http')){toast('❌ Precisa começar com https://');return}
+  const code=alias||Math.random().toString(36).substring(2,9);
+  if(todosLinks[code]){toast('⚠️ Alias já usado!');return}
+  const novoLink={url,views:0,criado:Date.now()};
+  todosLinks[code]=novoLink;
+  try{
+    await fetch(DB_URL+'/links/'+code+'.json',{
+      method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(novoLink)
+    });
+  }catch(e){}
+  const short=SITE+'/?r='+code;
+  document.getElementById('resultUrl').textContent=short;
+  document.getElementById('result').classList.add('show');
+  renderLista();
+  toast('✅ Link criado!');
+}
+
+function copiar(){
+  navigator.clipboard.writeText(document.getElementById('resultUrl').textContent).catch(()=>{});
+  toast('📋 Copiado!');
+}
+
+function renderLista(){
+  const lista=document.getElementById('lista');
+  const entries=Object.entries(todosLinks||{});
+  if(!entries.length){lista.innerHTML='<div class="empty">Nenhum link ainda.</div>';return}
+  lista.innerHTML=entries.reverse().map(([code,d])=>
+    '<div class="trow"><div class="tinfo">'+
+    '<span class="tlink">'+SITE.replace('https://','').replace('http://','')+'/step1.html?r='+code+'</span>'+
+    '<span class="torig">'+d.url+'</span></div>'+
+    '<span class="vbadge">👁 '+(d.views||0)+'</span></div>'
+  ).join('');
+}
+
+carregarLinks();
+</script>
+</body>
+</html>

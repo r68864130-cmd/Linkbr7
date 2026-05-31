@@ -1,0 +1,34 @@
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Content-Type = "application/javascript"
+    Service-Worker-Allowed = "/"
+
+[[redirects]]
+  from = "/sw.js"
+  to = "/sw.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/step1.html"
+  to = "/step1.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/step2.html"
+  to = "/step2.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/step3.html"
+  to = "/step3.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkBR — Obter Link</title>
+<meta name="monetag" content="20a3814f7877828fefde29ed1c5e2fa9">
+<meta name="clckd" content="7871294cc3b6677b6c8f0eb4b0c378fa">
+<meta name="hilltopads" content="3fa3be0ae3bfea84ec51">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:sans-serif;background:#f0f2f5;min-height:100vh}
+header{background:#1a1a2e;padding:0 16px;display:flex;align-items:center;height:52px;position:sticky;top:0;z-index:99}
+.logo{font-size:20px;font-weight:900;color:#2ecc71}.logo span{color:#fff}
+.gtop{height:4px;background:#2ecc71}
+.rbar{background:#000;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rt{color:#e74c3c;font-weight:900;font-size:15px}
+.rs{color:#fff;font-size:13px;font-weight:700;margin-top:2px}
+.rbtn{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:2px solid #fff;border-radius:25px;padding:10px 18px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.aslot{background:#fff;min-height:60px;display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid #eee}
+.atag{position:absolute;bottom:4px;right:6px;font-size:9px;color:#bbb;border:1px solid #eee;padding:1px 5px;border-radius:2px;background:#fff}
+.mcard{background:#fff;padding:28px 20px 24px;text-align:center}
+.art{font-size:14px;color:#888;margin-bottom:22px}
+.tw{position:relative;width:90px;height:90px;margin:0 auto 18px}
+.tw svg{transform:rotate(-90deg)}
+.tbg{fill:none;stroke:#eee;stroke-width:4}
+.tf{fill:none;stroke:#bbb;stroke-width:4;stroke-linecap:butt;stroke-dasharray:263;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.tc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:1}
+.tn{display:block;font-size:24px;font-weight:700;color:#555}
+.ts2{display:block;font-size:10px;color:#aaa;margin-top:2px}
+.btn-main{display:block;width:80%;margin:0 auto;background:#2ecc71;color:#fff;border:none;border-radius:50px;padding:14px 20px;font-weight:900;font-size:17px;cursor:pointer;text-decoration:none;text-align:center}
+.btn-wait{background:#aaa;color:#fff;border:none;border-radius:5px;padding:8px 22px;font-weight:700;font-size:13px;cursor:not-allowed;display:inline-block}
+.btn-wait.ready{background:#2ecc71;cursor:pointer;animation:pg 1.5s infinite}
+@keyframes pg{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.4)}50%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
+.csec{background:#fff;padding:16px 20px 20px;border-top:1px solid #f0f0f0}
+.ci{font-size:13px;color:#555;margin-bottom:12px;text-align:center}
+.cfb{border-radius:4px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;cursor:pointer;border:1px solid #ccc;background:#f9f9f9}
+.cfb.ok{background:#2ecc71;border-color:#2ecc71}
+.cfl{display:flex;align-items:center;gap:10px}
+.cfck{width:22px;height:22px;border:2px solid #aaa;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:13px;background:#fff}
+.cfck.done{background:#2ecc71;border-color:#2ecc71;color:#fff}
+.cfb.ok .cfck{background:#fff;border-color:#fff;color:#2ecc71}
+.cft{font-size:14px;color:#333;font-weight:600}
+.cfb.ok .cft{color:#fff}
+.cfr{text-align:right}
+.cfl2{font-weight:900;font-size:12px;color:#f38020}
+.cfb.ok .cfl2{color:#fff}
+.cfs{font-size:9px;color:#aaa}
+.cfb.ok .cfs{color:rgba(255,255,255,.7)}
+.bhc{display:none;width:100%;background:#3498db;color:#fff;border:none;border-radius:5px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px;text-decoration:none;text-align:center}
+.bhc.show{display:block}
+.bsc{background:#111;padding:50px 20px;text-align:center}
+.bof{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border:none;border-radius:6px;padding:14px 36px;font-weight:900;font-size:16px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;text-decoration:none;display:inline-block}
+.lpt{color:rgba(255,255,255,.4);font-size:12px;margin-top:12px}
+footer{background:#1a1a2e;text-align:center;padding:14px;font-size:12px;color:#666}
+.nf{background:#fff;margin:40px 14px;border-radius:12px;padding:40px 20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.nf h2{font-size:22px;color:#e74c3c;margin-bottom:10px}
+.nf p{color:#999;font-size:14px;margin-bottom:20px}
+.btn-green{background:#2ecc71;color:#fff;border:none;border-radius:8px;padding:12px 24px;font-size:15px;font-weight:800;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="logo">Link<span>BR</span></div></header>
+<div class="gtop"></div>
+
+<div class="bsc" style="padding:60px 20px">
+  <div style="color:#2ecc71;font-size:48px;margin-bottom:16px">✓</div>
+  <div style="color:#fff;font-size:18px;font-weight:700;margin-bottom:8px">Verificação concluída!</div>
+  <div style="color:rgba(255,255,255,.5);font-size:13px;margin-bottom:32px">Clique abaixo para acessar seu link</div>
+  <!-- Clique 3: abre popup + redireciona para destino -->
+  <a href="#" class="bof" id="btn-obter">OBTER LINK</a>
+  <div class="lpt">Seu link está pronto</div>
+</div>
+
+<footer>© 2026 LinkBR</footer>
+
+<script>
+const DB_URL = 'https://link-br-dcf8a-default-rtdb.firebaseio.com';
+function abrirPop(){ try{ window.open('https://plump-plastic.com/bD3QVB0/P.3TpDvNbXmUV_J-ZaDc0z3qMdDhgd0yMFTfIJ5GLFTEc/wjOxD/QAxRMyznMW','_blank'); }catch(e){} }
+const params = new URLSearchParams(location.search);
+const code = params.get('r') || '';
+
+// PopAds na step3 — terceira página = terceiro contexto limpo
+(function(){
+  var o=window,i="ff1fd843d5b879ce9fa50fae2b70d223",
+  v=[["siteId",5299374+735+2-119+998-10],["minBid",0],
+     ["popundersPerIP","3"],["delayBetween",5],["default",false],
+     ["defaultPerDay",20],["topmostLayer","auto"]],
+  h=["ZDNjb2Q4MHRobjdxbmQuY2xvdWRmcm9udC5uZXQvaGhyWS9HL2Vncmlkc3RhY2subWluLmNzcw=="],
+  r=-1,c,p,j=function(){clearTimeout(p);r++;if(h[r]&&!(1805766940000<(new Date).getTime()&&1<r)){c=o.document.createElement("script");c.type="text/javascript";c.async=!0;var q=o.document.getElementsByTagName("script")[0];c.src="https://"+atob(h[r]);c.crossOrigin="anonymous";c.onerror=j;c.onload=function(){clearTimeout(p);o[i.slice(0,16)+i.slice(0,16)]||j()};p=setTimeout(j,5E3);q.parentNode.insertBefore(c,q);}};
+  if(!o[i]){try{Object.freeze(o[i]=v)}catch(e){}j()}
+})();
+
+// Banner nativo
+window.atOptions={key:'b557ada7f0f4fa669ecba53a1f56cc6b',format:'iframe',height:300,width:160,params:{}};
+var sc=document.createElement('script');
+sc.src='https://www.highperformanceformat.com/b557ada7f0f4fa669ecba53a1f56cc6b/invoke.js';
+sc.async=true;document.body.appendChild(sc);
+
+document.getElementById('btn-obter').addEventListener('click', async function(e){
+  e.preventDefault(); abrirPop();
+  if(!code){ window.location.href='/'; return; }
+  try{
+    const r = await fetch(DB_URL+'/links/'+code+'.json');
+    const link = await r.json();
+    if(link && link.url){
+      // Incrementa view
+      await fetch(DB_URL+'/links/'+code+'.json',{
+        method:'PATCH',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({views:(link.views||0)+1})
+      });
+      // Redireciona — popup já foi disparado pelo SDK no clique
+      window.location.href = link.url;
+    } else {
+      window.location.href = '/';
+    }
+  }catch(e){
+    window.location.href = '/';
+  }
+});
+</script>
+</body>
+</html>

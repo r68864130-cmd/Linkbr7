@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script>
+  // Pega o path atual e redireciona para index.html com o código como hash
+  var path = window.location.pathname;
+  var code = path.replace(/^\//, '').replace(/\/$/, '');
+  if (code) {
+    window.location.replace('/?r=' + code);
+  } else {
+    window.location.replace('/');
+  }
+</script>
+</head>
+<body></body>
+</html>
